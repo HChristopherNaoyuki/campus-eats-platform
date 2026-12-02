@@ -42,3 +42,10 @@
 - [x] Offline access (installable PWA with offline caching)
 - [x] Right-click and devtools deterrent (deterrent only)
 - [x] Responsive QA across mobile, tablet, and desktop breakpoints
+
+## Mobile/web parity and Settings navigation
+- [ ] Move informational, help, legal, and donation pages under authenticated Settings
+- [ ] Preserve landing and account-entry routes outside Settings, with safe return after sign-in
+- [ ] Match mobile language and system/light/dark appearance preferences
+- [ ] Add responsive Settings navigation, routing tests, and a documented change log
+- [ ] Verify desktop and phone layouts, routes, and existing support interactions
