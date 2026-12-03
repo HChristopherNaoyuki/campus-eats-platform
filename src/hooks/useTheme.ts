@@ -1,77 +1,149 @@
 import { useCallback, useEffect, useState } from "react";
 
-/**
- * Site-wide theme (light / dark). The choice is stored under
- * `campus-eats-theme` and defaults to the operating system preference.
- *
- * A module-level store keeps every toggle in sync — the public header, the
- * dashboard header and the keyboard shortcut all share one source of truth.
- */
-const STORAGE_KEY = "campus-eats-theme";
+/** A saved appearance choice, including the operating-system setting. */
+export type ThemePreference = "system" | "light" | "dark";
 
+/** The resolved theme applied to the document at the current moment. */
 export type Theme = "light" | "dark";
 
-let current: Theme | null = null;
-const listeners = new Set<(theme: Theme) => void>();
+interface ThemeSnapshot
+{
+  mode: ThemePreference;
+  theme: Theme;
+}
+
+const STORAGE_KEY = "campus-eats-theme";
+const listeners = new Set<(snapshot: ThemeSnapshot) => void>();
+
+let currentMode: ThemePreference | null = null;
+let currentTheme: Theme | null = null;
 
 const prefersDark = (): Theme =>
   typeof window !== "undefined" && window.matchMedia("(prefers-color-scheme: dark)").matches
     ? "dark"
     : "light";
 
-const stored = (): Theme | null =>
+/** Reads a saved preference while treating storage failures as system mode. */
+function readStoredMode(): ThemePreference
 {
-  const value = typeof window !== "undefined" ? window.localStorage.getItem(STORAGE_KEY) : null;
-  return value === "light" || value === "dark" ? value : null;
-};
-
-const initial = (): Theme =>
-{
-  if (current) return current;
-  current = stored() ?? prefersDark();
-  if (typeof document !== "undefined")
+  try
   {
-    document.documentElement.classList.toggle("dark", current === "dark");
+    const value = window.localStorage.getItem(STORAGE_KEY);
+    return value === "light" || value === "dark" || value === "system" ? value : "system";
   }
-  return current;
-};
+  catch
+  {
+    return "system";
+  }
+}
 
-const setTheme = (theme: Theme): void =>
+/** Applies only the resolved light or dark class to the document root. */
+function applyResolvedTheme(theme: Theme): void
 {
-  current = theme;
   if (typeof document !== "undefined")
   {
     document.documentElement.classList.toggle("dark", theme === "dark");
   }
+}
+
+/** Creates the shared initial state and synchronizes the document class. */
+function getSnapshot(): ThemeSnapshot
+{
+  if (currentMode === null)
+  {
+    currentMode = readStoredMode();
+  }
+
+  if (currentTheme === null)
+  {
+    currentTheme = currentMode === "system" ? prefersDark() : currentMode;
+  }
+
+  applyResolvedTheme(currentTheme);
+  return { mode: currentMode, theme: currentTheme };
+}
+
+/** Publishes a new preference to the document, storage, and all mounted toggles. */
+export function setThemePreference(mode: ThemePreference): void
+{
+  currentMode = mode;
+  currentTheme = mode === "system" ? prefersDark() : mode;
+  applyResolvedTheme(currentTheme);
+
   try
   {
-    window.localStorage.setItem(STORAGE_KEY, theme);
+    window.localStorage.setItem(STORAGE_KEY, mode);
   }
   catch
   {
-    // Storage can be unavailable in private browsing; the theme simply will not persist.
+    // Theme changes still work for this session when browser storage is blocked.
   }
-  listeners.forEach((listener) => listener(theme));
-};
 
+  const nextSnapshot = { mode, theme: currentTheme };
+  listeners.forEach((listener) => listener(nextSnapshot));
+}
+
+/**
+ * Shares theme state between headers and Settings, and follows OS changes only
+ * while the saved choice remains set to System.
+ */
 export function useTheme()
 {
-  const [theme, setLocal] = useState<Theme>(initial);
+  const [snapshot, setSnapshot] = useState<ThemeSnapshot>(getSnapshot);
 
   useEffect(() =>
   {
-    const listener = (next: Theme) => setLocal(next);
+    const listener = (next: ThemeSnapshot) => setSnapshot(next);
+    const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+    const handleSystemChange = (event: MediaQueryListEvent) =>
+    {
+      if (currentMode !== "system")
+      {
+        return;
+      }
+
+      currentTheme = event.matches ? "dark" : "light";
+      applyResolvedTheme(currentTheme);
+      const nextSnapshot = { mode: "system" as const, theme: currentTheme };
+      listeners.forEach((mountedListener) => mountedListener(nextSnapshot));
+    };
+
     listeners.add(listener);
+
+    if (typeof mediaQuery.addEventListener === "function")
+    {
+      mediaQuery.addEventListener("change", handleSystemChange);
+    }
+    else
+    {
+      mediaQuery.addListener(handleSystemChange);
+    }
+
     return () =>
     {
       listeners.delete(listener);
+
+      if (typeof mediaQuery.removeEventListener === "function")
+      {
+        mediaQuery.removeEventListener("change", handleSystemChange);
+      }
+      else
+      {
+        mediaQuery.removeListener(handleSystemChange);
+      }
     };
   }, []);
 
   const toggle = useCallback(() =>
   {
-    setTheme(initial() === "dark" ? "light" : "dark");
+    const resolved = getSnapshot().theme;
+    setThemePreference(resolved === "dark" ? "light" : "dark");
   }, []);
 
-  return { theme, toggle };
+  const setMode = useCallback((mode: ThemePreference) =>
+  {
+    setThemePreference(mode);
+  }, []);
+
+  return { theme: snapshot.theme, mode: snapshot.mode, setMode, toggle };
 }

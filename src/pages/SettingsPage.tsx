@@ -5,9 +5,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import { toast } from "sonner";
 import { useI18n, type Language } from "@/i18n";
+import { useTheme, type ThemePreference } from "@/hooks/useTheme";
 
 /**
  * Account settings.
@@ -20,6 +21,7 @@ export default function SettingsPage()
 {
   const { currentUserId, users, firebaseUid, updateProfile } = useCampus();
   const { t, lang, setLang } = useI18n();
+  const { mode, setMode } = useTheme();
   const user = users.find((u) => u.id === currentUserId);
   const [name, setName] = useState(user?.name ?? "");
   const [busy, setBusy] = useState(false);
@@ -59,11 +61,74 @@ export default function SettingsPage()
   };
 
   return (
-    <div className="space-y-6 max-w-2xl">
+    <div className="max-w-3xl space-y-6">
       <div>
         <h1 className="text-2xl font-bold">{t("settings.title")}</h1>
         <p className="text-muted-foreground text-sm">{t("settings.subtitle")}</p>
       </div>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>{t("settings.preferences")}</CardTitle>
+          <CardDescription>{t("settings.subtitle")}</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <div className="space-y-5">
+            <section className="space-y-2" aria-labelledby="settings-language-heading">
+              <Label id="settings-language-heading">{t("common.language")}</Label>
+              <ToggleGroup
+                type="single"
+                value={lang}
+                onValueChange={(value) =>
+                {
+                  if (value)
+                  {
+                    setLang(value as Language);
+                  }
+                }}
+                aria-label={t("common.language")}
+                className="w-fit justify-start"
+                variant="outline"
+              >
+                <ToggleGroupItem value="en" aria-label={t("common.english")}>
+                  {t("common.english")}
+                </ToggleGroupItem>
+                <ToggleGroupItem value="af" aria-label={t("common.afrikaans")}>
+                  {t("common.afrikaans")}
+                </ToggleGroupItem>
+              </ToggleGroup>
+            </section>
+
+            <section className="space-y-2" aria-labelledby="settings-appearance-heading">
+              <Label id="settings-appearance-heading">{t("settings.appearance")}</Label>
+              <ToggleGroup
+                type="single"
+                value={mode}
+                onValueChange={(value) =>
+                {
+                  if (value === "system" || value === "light" || value === "dark")
+                  {
+                    setMode(value as ThemePreference);
+                  }
+                }}
+                aria-label={t("settings.appearance")}
+                className="w-fit justify-start"
+                variant="outline"
+              >
+                <ToggleGroupItem value="system" aria-label={t("settings.themeSystem")}>
+                  {t("settings.themeSystem")}
+                </ToggleGroupItem>
+                <ToggleGroupItem value="light" aria-label={t("settings.themeLight")}>
+                  {t("settings.themeLight")}
+                </ToggleGroupItem>
+                <ToggleGroupItem value="dark" aria-label={t("settings.themeDark")}>
+                  {t("settings.themeDark")}
+                </ToggleGroupItem>
+              </ToggleGroup>
+            </section>
+          </div>
+        </CardContent>
+      </Card>
 
       <Card>
         <CardHeader><CardTitle>{t("settings.profile")}</CardTitle></CardHeader>
@@ -83,34 +148,18 @@ export default function SettingsPage()
               <Input value={user.role} readOnly disabled />
               <p className="text-xs text-muted-foreground">{t("settings.roleLocked")}</p>
             </div>
-            <div className="grid sm:grid-cols-2 gap-4 text-xs">
+            <div className="grid gap-4 text-xs sm:grid-cols-2">
               <div>
                 <div className="text-muted-foreground">{t("settings.userId")}</div>
-                <div className="font-mono break-all">{user.id}</div>
+                <div className="break-all font-mono">{user.id}</div>
               </div>
               <div>
                 <div className="text-muted-foreground">{t("settings.firebaseUid")}</div>
-                <div className="font-mono break-all">{firebaseUid ?? t("settings.notLinked")}</div>
+                <div className="break-all font-mono">{firebaseUid ?? t("settings.notLinked")}</div>
               </div>
             </div>
             <Button type="submit" disabled={busy}>{t("common.save")}</Button>
           </form>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>{t("settings.preferences")}</CardTitle>
-          <CardDescription>{t("common.language")}</CardDescription>
-        </CardHeader>
-        <CardContent>
-          <Select value={lang} onValueChange={(v) => setLang(v as Language)}>
-            <SelectTrigger className="w-60"><SelectValue /></SelectTrigger>
-            <SelectContent>
-              <SelectItem value="en">{t("common.english")}</SelectItem>
-              <SelectItem value="af">{t("common.afrikaans")}</SelectItem>
-            </SelectContent>
-          </Select>
         </CardContent>
       </Card>
     </div>
