@@ -1,4 +1,4 @@
-import { Navigate, Outlet } from "react-router-dom";
+import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { AppSidebar } from "@/components/AppSidebar";
 import { useCampus } from "@/store/campusStore";
@@ -11,10 +11,15 @@ import { useI18n } from "@/i18n";
 export default function AppLayout() {
   const { currentUserId, users, logout } = useCampus();
   const { t } = useI18n();
+  const location = useLocation();
   const user = users.find((u) => u.id === currentUserId);
 
   // Any authenticated user can use the shell; pages enforce their own role.
-  if (!user) return <Navigate to="/login" replace />;
+  if (!user)
+  {
+    const from = `${location.pathname}${location.search}${location.hash}`;
+    return <Navigate to="/login" replace state={{ from }} />;
+  }
 
   return (
     <SidebarProvider>

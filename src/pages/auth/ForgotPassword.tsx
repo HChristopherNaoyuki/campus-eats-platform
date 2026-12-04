@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useCampus } from "@/store/campusStore";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -13,6 +13,7 @@ export default function ForgotPassword() {
   const { resetPassword } = useCampus();
   const { t } = useI18n();
   const navigate = useNavigate();
+  const location = useLocation();
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
@@ -24,7 +25,7 @@ export default function ForgotPassword() {
     const ok = await resetPassword(identifier.trim(), password).catch(() => false);
     if (!ok) return toast.error(t("authx.errNoAccount"));
     toast.success(t("authx.toastRecovered"));
-    navigate("/login");
+    navigate("/login", { state: location.state });
   };
 
   return (
@@ -44,7 +45,7 @@ export default function ForgotPassword() {
         </div>
         <Button type="submit" className="w-full">{t("authx.resetPassword")}</Button>
         <p className="text-sm text-center text-muted-foreground">
-          {t("authx.rememberedIt")} <Link to="/login" className="text-primary hover:underline">{t("authx.signInLink")}</Link>
+          {t("authx.rememberedIt")} <Link to="/login" state={location.state} className="text-primary hover:underline">{t("authx.signInLink")}</Link>
         </p>
       </form>
     </AuthShell>

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useCampus } from "@/store/campusStore";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -8,11 +8,13 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { toast } from "sonner";
 import PasswordInput from "@/components/PasswordInput";
 import { useI18n } from "@/i18n";
+import { getSafeReturnPath } from "@/lib/returnTo";
 
 export default function Login() {
   const { login, loginWithGoogle } = useCampus();
   const { t } = useI18n();
   const navigate = useNavigate();
+  const location = useLocation();
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
@@ -28,7 +30,7 @@ export default function Login() {
     setBusy(false);
     if (!u) return toast.error(t("authx.invalidCredentials"));
     toast.success(t("authx.welcomeBack").replace("{name}", u.name));
-    navigate(routeFor(u.role));
+    navigate(getSafeReturnPath(location.state, routeFor(u.role)));
   };
 
   // Google single sign-on through Firebase Authentication.
@@ -41,7 +43,7 @@ export default function Login() {
       return toast.error(detail ?? t("authx.googleSignInFailed"));
     }
     toast.success(t("authx.welcome").replace("{name}", u.name));
-    navigate(routeFor(u.role));
+    navigate(getSafeReturnPath(location.state, routeFor(u.role)));
   };
 
   return (
@@ -54,7 +56,7 @@ export default function Login() {
         <div className="space-y-2">
           <div className="flex justify-between items-center">
             <Label>{t("authx.password")}</Label>
-            <Link to="/forgot-password" className="text-xs text-primary hover:underline">{t("authx.recoverAccount")}</Link>
+            <Link to="/forgot-password" state={location.state} className="text-xs text-primary hover:underline">{t("authx.recoverAccount")}</Link>
           </div>
           <PasswordInput required value={password} onChange={(e) => setPassword(e.target.value)} />
         </div>
@@ -74,7 +76,7 @@ export default function Login() {
           {googleBusy ? t("authx.signingIn") : t("authx.continueWithGoogle")}
         </Button>
         <p className="text-sm text-center text-muted-foreground">
-          {t("authx.newHere")} <Link to="/signup" className="text-primary hover:underline">{t("authx.createAccount")}</Link>
+          {t("authx.newHere")} <Link to="/signup" state={location.state} className="text-primary hover:underline">{t("authx.createAccount")}</Link>
         </p>
         <div className="pt-4">
           <div className="rounded-lg border bg-muted/40 p-3">

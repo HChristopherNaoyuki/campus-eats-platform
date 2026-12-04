@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { z } from "zod";
 import { useCampus } from "@/store/campusStore";
 import { Button } from "@/components/ui/button";
@@ -11,6 +11,7 @@ import { AuthShell } from "./Login";
 import PasswordInput from "@/components/PasswordInput";
 import type { Role } from "@/types/campus";
 import { useI18n } from "@/i18n";
+import { getSafeReturnPath } from "@/lib/returnTo";
 
 type Field = "name" | "username" | "email" | "password" | "confirm" | "shopName";
 
@@ -21,6 +22,7 @@ export default function Signup()
     const { registerUser, users, login } = useCampus();
     const { t } = useI18n();
     const navigate = useNavigate();
+    const location = useLocation();
     const [form, setForm] = useState({ name: "", username: "", email: "", password: "", confirm: "", shopName: "" });
     const [role, setRole] = useState<Role>("Student");
     const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
@@ -114,7 +116,7 @@ export default function Signup()
                     <Button className="w-full h-11" onClick={async () =>
                     {
                         await login(form.email.trim(), form.password);
-                        navigate(ROLE_HOME[created.role]);
+                        navigate(getSafeReturnPath(location.state, ROLE_HOME[created.role]));
                     }}>{t("authx.continue")}</Button>
                 </div>
             </AuthShell>
@@ -176,7 +178,7 @@ export default function Signup()
                     {submitting ? t("authx.creatingAccount") : t("authx.createAccount")}
                 </Button>
                 <p className="text-sm text-center text-muted-foreground">
-                    {t("authx.alreadyHaveAccount")} <Link to="/login" className="text-primary font-medium hover:underline">{t("authx.signInLink")}</Link>
+                    {t("authx.alreadyHaveAccount")} <Link to="/login" state={location.state} className="text-primary font-medium hover:underline">{t("authx.signInLink")}</Link>
                 </p>
             </form>
         </AuthShell>
