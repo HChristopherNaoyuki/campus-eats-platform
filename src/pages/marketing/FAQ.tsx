@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { CircleHelp, CreditCard, ShieldCheck, ShoppingBag } from "lucide-react";
 import { useI18n } from "@/i18n";
+import { settingsPath } from "@/routing/settingsRoutes";
 
 const faqs =
 [
@@ -118,7 +119,7 @@ export default function FAQ()
 
                 <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t pt-8 text-center sm:flex-row sm:text-left">
                     <div><h2 className="font-semibold">{t("mkt.faq.stillLookingTitle")}</h2><p className="text-sm text-muted-foreground">{t("mkt.faq.stillLookingText")}</p></div>
-                    <Button asChild><Link to="/help">{t("mkt.faq.visitHelpCenter")}</Link></Button>
+                    <Button asChild><Link to={settingsPath("help")}>{t("mkt.faq.visitHelpCenter")}</Link></Button>
                 </div>
             </section>
         </div>

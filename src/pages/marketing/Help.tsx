@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Search, UserPlus, ShoppingBag, Store, ShieldCheck, ArrowRight, CircleHelp } from "lucide-react";
 import { useI18n } from "@/i18n";
+import { settingsPath } from "@/routing/settingsRoutes";
 
 const topics =
 [
@@ -102,7 +103,7 @@ export default function Help()
 
                 <div className="flex flex-col items-center justify-between gap-5 border-t pt-8 text-center sm:flex-row sm:text-left">
                     <div className="flex items-center gap-3"><CircleHelp className="h-6 w-6 text-primary" /><div><p className="font-semibold">{t("mkt.help.stillNeedHelp")}</p><p className="text-sm text-muted-foreground">{t("mkt.help.sendMessage")}</p></div></div>
-                    <Button asChild><Link to="/contact">{t("mkt.help.contactSupport")} <ArrowRight className="ml-2 h-4 w-4" /></Link></Button>
+                    <Button asChild><Link to={settingsPath("contact")}>{t("mkt.help.contactSupport")} <ArrowRight className="ml-2 h-4 w-4" /></Link></Button>
                 </div>
             </section>
         </div>

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useI18n } from "@/i18n";
+import { settingsPath } from "@/routing/settingsRoutes";
 
 /**
  * Site-wide footer, a direct port of `solution/includes/footer.php`.
@@ -41,10 +42,10 @@ export default function MarketingFooter()
                         <h3>{t("mkt.footer.explore")}</h3>
                         <ul>
                             <li><Link to="/#home">{t("mkt.nav.home")}</Link></li>
-                            <li><Link to="/about">{t("mkt.nav.about")}</Link></li>
-                            <li><Link to="/#vendors">{t("mkt.nav.services")}</Link></li>
-                            <li><Link to="/faq">{t("mkt.nav.faq")}</Link></li>
-                            <li><Link to="/help">{t("mkt.nav.help")}</Link></li>
+                            <li><Link to={settingsPath("about")}>{t("mkt.nav.about")}</Link></li>
+                            <li><Link to={settingsPath("services")}>{t("mkt.nav.services")}</Link></li>
+                            <li><Link to={settingsPath("faq")}>{t("mkt.nav.faq")}</Link></li>
+                            <li><Link to={settingsPath("help")}>{t("mkt.nav.help")}</Link></li>
                         </ul>
                     </div>
 
@@ -62,9 +63,9 @@ export default function MarketingFooter()
                     <div className="footer-column">
                         <h3>{t("mkt.footer.legal")}</h3>
                         <ul>
-                            <li><Link to="/privacy">{t("mkt.footer.privacyPolicy")}</Link></li>
-                            <li><Link to="/terms">{t("mkt.footer.termsConditions")}</Link></li>
-                            <li><Link to="/donate">{t("mkt.footer.cryptoDonations")}</Link></li>
+                            <li><Link to={settingsPath("privacy")}>{t("mkt.footer.privacyPolicy")}</Link></li>
+                            <li><Link to={settingsPath("terms")}>{t("mkt.footer.termsConditions")}</Link></li>
+                            <li><Link to={settingsPath("donate")}>{t("mkt.footer.cryptoDonations")}</Link></li>
                             <li>
                                 <a
                                     href="https://github.com/HChristopherNaoyuki/campus-eats-platform"
@@ -95,15 +96,15 @@ export default function MarketingFooter()
                     </div>
 
                     <div className="footer-nav-buttons">
-                        <Link to="/terms" className="footer-nav-btn">
+                        <Link to={settingsPath("terms")} className="footer-nav-btn">
                             <i className="fas fa-file-contract" aria-hidden="true" />
                             <span>{t("mkt.footer.terms")}</span>
                         </Link>
-                        <Link to="/privacy" className="footer-nav-btn">
+                        <Link to={settingsPath("privacy")} className="footer-nav-btn">
                             <i className="fas fa-shield-alt" aria-hidden="true" />
                             <span>{t("mkt.footer.privacy")}</span>
                         </Link>
-                        <Link to="/help" className="footer-nav-btn">
+                        <Link to={settingsPath("help")} className="footer-nav-btn">
                             <i className="fas fa-life-ring" aria-hidden="true" />
                             <span>{t("mkt.footer.support")}</span>
                         </Link>

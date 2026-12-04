@@ -9,6 +9,7 @@ import {
     CommandSeparator,
 } from "@/components/ui/command";
 import { useI18n } from "@/i18n";
+import { SETTINGS_SUBPAGES, settingsPath } from "@/routing/settingsRoutes";
 
 interface SearchEntry
 {
@@ -30,20 +31,19 @@ export default function CommandSearch({ open, onOpenChange }: { open: boolean; o
 
     const pages: SearchEntry[] = [
         { label: t("mkt.nav.home"), path: "/", group: t("mkt.polish.searchPages") },
-        { label: t("mkt.nav.about"), path: "/about", group: t("mkt.polish.searchPages") },
-        { label: t("mkt.nav.services"), path: "/services", group: t("mkt.polish.searchPages") },
-        { label: t("mkt.footer.cryptoDonations"), path: "/donate", group: t("mkt.polish.searchPages") },
-        { label: t("mkt.footer.privacyPolicy"), path: "/privacy", group: t("mkt.polish.searchPages") },
-        { label: t("mkt.footer.termsConditions"), path: "/terms", group: t("mkt.polish.searchPages") },
-        { label: t("mkt.nav.help"), path: "/help", group: t("mkt.polish.searchPages") },
-        { label: t("mkt.nav.faq"), path: "/faq", group: t("mkt.polish.searchPages") },
+        ...SETTINGS_SUBPAGES.map((page) =>
+        ({
+            label: t(page.labelKey),
+            path: settingsPath(page.slug),
+            group: t("mkt.polish.searchPages"),
+        })),
         { label: t("mkt.header.signIn"), path: "/login", group: t("mkt.polish.searchPages") },
         { label: t("mkt.header.createAccount"), path: "/signup", group: t("mkt.polish.searchPages") },
     ];
 
     const faqs: SearchEntry[] = [1, 2, 3, 4, 5, 6, 7, 8].map((n) => ({
         label: t(`mkt.faq.q${n}`),
-        path: "/faq",
+        path: settingsPath("faq"),
         group: t("mkt.polish.searchFaqs"),
     }));
 

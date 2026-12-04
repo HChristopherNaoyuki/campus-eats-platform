@@ -5,6 +5,7 @@ import LanguageSwitcher from "@/components/LanguageSwitcher";
 import ThemeToggle from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { Search } from "lucide-react";
+import { settingsPath } from "@/routing/settingsRoutes";
 
 /**
  * Public header, a direct port of `solution/includes/public_header.php`.
@@ -15,10 +16,10 @@ import { Search } from "lucide-react";
 export const marketingNav =
 [
     { to: "/", label: "mkt.nav.home", match: "/" },
-    { to: "/about", label: "mkt.nav.about", match: "/about" },
-    { to: "/#vendors", label: "mkt.nav.services", match: "/services" },
-    { to: "/faq", label: "mkt.nav.faq", match: "/faq" },
-    { to: "/help", label: "mkt.nav.help", match: "/help" },
+    { to: settingsPath("about"), label: "mkt.nav.about", match: settingsPath("about") },
+    { to: settingsPath("services"), label: "mkt.nav.services", match: settingsPath("services") },
+    { to: settingsPath("faq"), label: "mkt.nav.faq", match: settingsPath("faq") },
+    { to: settingsPath("help"), label: "mkt.nav.help", match: settingsPath("help") },
 ];
 
 export default function MarketingHeader({ onSearch }: { onSearch?: () => void })
