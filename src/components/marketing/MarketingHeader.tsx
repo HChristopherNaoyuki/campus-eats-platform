@@ -5,7 +5,7 @@ import LanguageSwitcher from "@/components/LanguageSwitcher";
 import ThemeToggle from "@/components/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { Search } from "lucide-react";
-import { settingsPath } from "@/routing/settingsRoutes";
+import { settingsPath } from "@/routing/settingsPaths";
 
 /**
  * Public header, a direct port of `solution/includes/public_header.php`.

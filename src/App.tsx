@@ -24,7 +24,8 @@ import SecurityLogPage from "./pages/SecurityLogPage";
 import { useCampus } from "./store/campusStore";
 import SettingsPage from "./pages/SettingsPage";
 import SettingsLayout from "./layouts/SettingsLayout";
-import { SETTINGS_SUBPAGES, settingsPath } from "./routing/settingsRoutes";
+import { SETTINGS_SUBPAGES } from "./routing/settingsRoutes";
+import { settingsPath } from "./routing/settingsPaths";
 import { LanguageProvider } from "./i18n";
 
 const queryClient = new QueryClient();

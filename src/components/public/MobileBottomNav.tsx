@@ -1,7 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
-import { CircleHelp, Home, LogIn } from "lucide-react";
+import { CircleHelp, Home, LifeBuoy, LogIn } from "lucide-react";
 import { useI18n } from "@/i18n";
-import { settingsPath } from "@/routing/settingsRoutes";
+import { settingsPath } from "@/routing/settingsPaths";
 
 /**
  * Fixed bottom navigation for phones on the public site. Hidden from the
@@ -15,7 +15,7 @@ export default function MobileBottomNav()
     const items = [
         { to: "/", label: t("mkt.nav.home"), icon: Home },
         { to: settingsPath("faq"), label: t("settings.nav.faq"), icon: CircleHelp },
-        { to: settingsPath("help"), label: t("settings.nav.help"), icon: CircleHelp },
+        { to: settingsPath("help"), label: t("settings.nav.help"), icon: LifeBuoy },
         { to: "/login", label: t("mkt.header.signIn"), icon: LogIn },
     ];
 

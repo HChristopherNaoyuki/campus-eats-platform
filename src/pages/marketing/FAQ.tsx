@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
 import { CircleHelp, CreditCard, ShieldCheck, ShoppingBag } from "lucide-react";
 import { useI18n } from "@/i18n";
-import { settingsPath } from "@/routing/settingsRoutes";
+import { settingsPath } from "@/routing/settingsPaths";
 
 const faqs =
 [

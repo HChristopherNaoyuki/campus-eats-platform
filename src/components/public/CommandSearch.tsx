@@ -9,7 +9,8 @@ import {
     CommandSeparator,
 } from "@/components/ui/command";
 import { useI18n } from "@/i18n";
-import { SETTINGS_SUBPAGES, settingsPath } from "@/routing/settingsRoutes";
+import { SETTINGS_SUBPAGES } from "@/routing/settingsRoutes";
+import { settingsPath } from "@/routing/settingsPaths";
 
 interface SearchEntry
 {

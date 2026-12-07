@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useI18n } from "@/i18n";
-import { settingsPath } from "@/routing/settingsRoutes";
+import { settingsPath } from "@/routing/settingsPaths";
 
 /**
  * Site-wide footer, a direct port of `solution/includes/footer.php`.

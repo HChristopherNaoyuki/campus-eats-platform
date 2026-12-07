@@ -20,9 +20,9 @@ import Help from "@/pages/marketing/Help";
 import Privacy from "@/pages/marketing/Privacy";
 import Services from "@/pages/marketing/Services";
 import Terms from "@/pages/marketing/Terms";
+import { SETTINGS_BASE_PATH } from "@/routing/settingsPaths";
 
-/** Base path for the authenticated Settings section. */
-export const SETTINGS_BASE_PATH = "/settings";
+export { SETTINGS_BASE_PATH } from "@/routing/settingsPaths";
 
 /**
  * One route record drives both the Settings navigation and nested page routes.
@@ -140,9 +140,3 @@ export const SETTINGS_NAV_GROUPS =
       })),
   })),
 ];
-
-/** Returns the canonical authenticated URL for a Settings subpage. */
-export function settingsPath(slug: string): string
-{
-  return `${SETTINGS_BASE_PATH}/${slug}`;
-}

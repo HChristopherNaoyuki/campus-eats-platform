@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Search, UserPlus, ShoppingBag, Store, ShieldCheck, ArrowRight, CircleHelp } from "lucide-react";
 import { useI18n } from "@/i18n";
-import { settingsPath } from "@/routing/settingsRoutes";
+import { settingsPath } from "@/routing/settingsPaths";
 
 const topics =
 [

@@ -69,64 +69,64 @@ export default function SettingsPage()
 
       <Card>
         <CardHeader>
-          <CardTitle>{t("settings.preferences")}</CardTitle>
+          <CardTitle>{t("common.language")}</CardTitle>
+          <CardDescription>{t("settings.preferences")}</CardDescription>
+        </CardHeader>
+        <CardContent>
+          <ToggleGroup
+            type="single"
+            value={lang}
+            onValueChange={(value) =>
+            {
+              if (value)
+              {
+                setLang(value as Language);
+              }
+            }}
+            aria-label={t("common.language")}
+            className="w-fit justify-start"
+            variant="outline"
+          >
+            <ToggleGroupItem value="en" aria-label={t("common.english")}>
+              {t("common.english")}
+            </ToggleGroupItem>
+            <ToggleGroupItem value="af" aria-label={t("common.afrikaans")}>
+              {t("common.afrikaans")}
+            </ToggleGroupItem>
+          </ToggleGroup>
+        </CardContent>
+      </Card>
+
+      <Card>
+        <CardHeader>
+          <CardTitle>{t("settings.appearance")}</CardTitle>
           <CardDescription>{t("settings.subtitle")}</CardDescription>
         </CardHeader>
         <CardContent>
-          <div className="space-y-5">
-            <section className="space-y-2" aria-labelledby="settings-language-heading">
-              <Label id="settings-language-heading">{t("common.language")}</Label>
-              <ToggleGroup
-                type="single"
-                value={lang}
-                onValueChange={(value) =>
-                {
-                  if (value)
-                  {
-                    setLang(value as Language);
-                  }
-                }}
-                aria-label={t("common.language")}
-                className="w-fit justify-start"
-                variant="outline"
-              >
-                <ToggleGroupItem value="en" aria-label={t("common.english")}>
-                  {t("common.english")}
-                </ToggleGroupItem>
-                <ToggleGroupItem value="af" aria-label={t("common.afrikaans")}>
-                  {t("common.afrikaans")}
-                </ToggleGroupItem>
-              </ToggleGroup>
-            </section>
-
-            <section className="space-y-2" aria-labelledby="settings-appearance-heading">
-              <Label id="settings-appearance-heading">{t("settings.appearance")}</Label>
-              <ToggleGroup
-                type="single"
-                value={mode}
-                onValueChange={(value) =>
-                {
-                  if (value === "system" || value === "light" || value === "dark")
-                  {
-                    setMode(value as ThemePreference);
-                  }
-                }}
-                aria-label={t("settings.appearance")}
-                className="w-fit justify-start"
-                variant="outline"
-              >
-                <ToggleGroupItem value="system" aria-label={t("settings.themeSystem")}>
-                  {t("settings.themeSystem")}
-                </ToggleGroupItem>
-                <ToggleGroupItem value="light" aria-label={t("settings.themeLight")}>
-                  {t("settings.themeLight")}
-                </ToggleGroupItem>
-                <ToggleGroupItem value="dark" aria-label={t("settings.themeDark")}>
-                  {t("settings.themeDark")}
-                </ToggleGroupItem>
-              </ToggleGroup>
-            </section>
-          </div>
+          <ToggleGroup
+            type="single"
+            value={mode}
+            onValueChange={(value) =>
+            {
+              if (value === "system" || value === "light" || value === "dark")
+              {
+                setMode(value as ThemePreference);
+              }
+            }}
+            aria-label={t("settings.appearance")}
+            className="w-fit justify-start"
+            variant="outline"
+          >
+            <ToggleGroupItem value="system" aria-label={t("settings.themeSystem")}>
+              {t("settings.themeSystem")}
+            </ToggleGroupItem>
+            <ToggleGroupItem value="light" aria-label={t("settings.themeLight")}>
+              {t("settings.themeLight")}
+            </ToggleGroupItem>
+            <ToggleGroupItem value="dark" aria-label={t("settings.themeDark")}>
+              {t("settings.themeDark")}
+            </ToggleGroupItem>
+          </ToggleGroup>
         </CardContent>
       </Card>
 
@@ -137,6 +137,11 @@ export default function SettingsPage()
             <div className="space-y-2">
               <Label>{t("settings.name")}</Label>
               <Input value={name} onChange={(e) => setName(e.target.value)} maxLength={80} />
+            </div>
+            <div className="space-y-2">
+              <Label>{t("settings.username")}</Label>
+              <Input value={user.username ?? ""} readOnly disabled />
+              <p className="text-xs text-muted-foreground">{t("settings.usernameLocked")}</p>
             </div>
             <div className="space-y-2">
               <Label>{t("settings.email")}</Label>
