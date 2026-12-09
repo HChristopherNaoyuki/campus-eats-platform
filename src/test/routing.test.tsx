@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { MemoryRouter } from "react-router-dom";
 import { AppRoutes } from "@/App";
@@ -104,6 +104,24 @@ describe("Settings route structure", () =>
         screen.getByPlaceholderText(DICTIONARIES.en["mkt.polish.faqSearch"]),
       ).toBeInTheDocument();
       expect(screen.queryByText(DICTIONARIES.en["mkt.notFound.title"])).not.toBeInTheDocument();
+    });
+
+    it("keeps FAQ, Help, and Contact navigation inside Settings", async () =>
+    {
+      renderRoute("/settings/faq");
+
+      fireEvent.click(screen.getByRole("link", { name: DICTIONARIES.en["mkt.faq.visitHelpCenter"] }));
+      expect(
+        await screen.findByPlaceholderText(DICTIONARIES.en["mkt.help.searchPlaceholder"]),
+      ).toBeInTheDocument();
+
+      const contactLinks = screen.getAllByRole("link", {
+        name: DICTIONARIES.en["mkt.help.contactSupport"],
+      });
+      fireEvent.click(contactLinks[contactLinks.length - 1]);
+      expect(
+        await screen.findByLabelText(DICTIONARIES.en["mkt.contact.fullName"]),
+      ).toBeInTheDocument();
     });
 
     it("keeps protected Settings destinations behind sign-in", () =>

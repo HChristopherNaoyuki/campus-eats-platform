@@ -8,7 +8,8 @@ import LanguageSwitcher from "@/components/LanguageSwitcher";
 import ThemeToggle from "@/components/ThemeToggle";
 import { useI18n } from "@/i18n";
 
-export default function AppLayout() {
+export default function AppLayout()
+{
   const { currentUserId, users, logout } = useCampus();
   const { t } = useI18n();
   const location = useLocation();

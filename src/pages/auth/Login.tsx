@@ -10,7 +10,8 @@ import PasswordInput from "@/components/PasswordInput";
 import { useI18n } from "@/i18n";
 import { getSafeReturnPath } from "@/lib/returnTo";
 
-export default function Login() {
+export default function Login()
+{
   const { login, loginWithGoogle } = useCampus();
   const { t } = useI18n();
   const navigate = useNavigate();
@@ -104,7 +105,8 @@ export default function Login() {
   );
 }
 
-export function AuthShell({ title, subtitle, children }: { title: string; subtitle?: string; children: React.ReactNode }) {
+export function AuthShell({ title, subtitle, children }: { title: string; subtitle?: string; children: React.ReactNode })
+{
   return (
     <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-background via-secondary/30 to-background px-4 py-10">
       <Card className="w-full max-w-md rounded-2xl border-border/60 shadow-[var(--shadow-glow)]">

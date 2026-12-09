@@ -31,11 +31,15 @@ import { LanguageProvider } from "./i18n";
 const queryClient = new QueryClient();
 
 /** Pulls restaurants + menu items from the Fake Restaurant API on boot. */
-const CatalogLoader = () => {
+const CatalogLoader = () =>
+{
   const loadCatalog = useCampus((s) => s.loadCatalog);
-  useEffect(() => {
+
+  useEffect(() =>
+  {
     void loadCatalog();
   }, [loadCatalog]);
+
   return null;
 };
 

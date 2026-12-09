@@ -9,7 +9,8 @@ import { AuthShell } from "./Login";
 import PasswordInput from "@/components/PasswordInput";
 import { useI18n } from "@/i18n";
 
-export default function ForgotPassword() {
+export default function ForgotPassword()
+{
   const { resetPassword } = useCampus();
   const { t } = useI18n();
   const navigate = useNavigate();
@@ -18,7 +19,8 @@ export default function ForgotPassword() {
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
 
-  const onSubmit = async (e: React.FormEvent) => {
+  const onSubmit = async (e: React.FormEvent) =>
+  {
     e.preventDefault();
     if (password.length < 4) return toast.error(t("authx.errPasswordMin4"));
     if (password !== confirm) return toast.error(t("authx.errPasswordsMismatch"));

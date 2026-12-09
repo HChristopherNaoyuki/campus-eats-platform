@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Navigate } from "react-router-dom";
 import { useCampus } from "@/store/campusStore";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -68,10 +68,7 @@ export default function SettingsPage()
       </div>
 
       <Card>
-        <CardHeader>
-          <CardTitle>{t("common.language")}</CardTitle>
-          <CardDescription>{t("settings.preferences")}</CardDescription>
-        </CardHeader>
+        <CardHeader><CardTitle>{t("common.language")}</CardTitle></CardHeader>
         <CardContent>
           <ToggleGroup
             type="single"
@@ -98,10 +95,7 @@ export default function SettingsPage()
       </Card>
 
       <Card>
-        <CardHeader>
-          <CardTitle>{t("settings.appearance")}</CardTitle>
-          <CardDescription>{t("settings.subtitle")}</CardDescription>
-        </CardHeader>
+        <CardHeader><CardTitle>{t("settings.appearance")}</CardTitle></CardHeader>
         <CardContent>
           <ToggleGroup
             type="single"
@@ -138,6 +132,7 @@ export default function SettingsPage()
               <Label>{t("settings.name")}</Label>
               <Input value={name} onChange={(e) => setName(e.target.value)} maxLength={80} />
             </div>
+            {/* Username is visible but read-only until both web identity providers can be updated together. */}
             <div className="space-y-2">
               <Label>{t("settings.username")}</Label>
               <Input value={user.username ?? ""} readOnly disabled />

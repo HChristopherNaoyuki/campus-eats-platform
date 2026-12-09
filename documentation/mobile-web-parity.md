@@ -20,8 +20,10 @@ available through one canonical route for each page.
 
 Former URLs redirect to their canonical Settings destinations. Internal links,
 search entries, mobile landing navigation, and the FAQ-to-Help-to-Contact path
-now use the canonical destinations. There is one page component per destination,
-and the Settings menu and nested routes share a single route registry.
+now use the canonical destinations. These destinations require sign-in, and
+the requested page is restored after successful authentication. There is one
+page component per destination, and the Settings menu and nested routes share
+a single route registry.
 
 ## Settings behavior aligned with mobile
 
